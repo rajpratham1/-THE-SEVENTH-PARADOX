@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Certificate{% endblock %}
+{% block content %}
+<header class="page-header"><p class="eyebrow">AUTHORIZED ACHIEVEMENT</p><h1>Generate certificate</h1></header>
+<section class="certificate-builder">
+  <form id="certificateForm" class="certificate-form">
+    <label for="certificateName">Preferred certificate name</label>
+    <input id="certificateName" maxlength="80" value="{{ completion.participant_name or '' }}" required>
+    <button class="button primary" type="submit">Create Certificate</button>
+  </form>
+  <div class="certificate-paper" id="certificatePaper">
+    <div class="certificate-seal">A7</div>
+    <p>PRESENTED BY <strong>BILLORAX</strong></p>
+    <h2>CERTIFICATE OF ACHIEVEMENT</h2>
+    <p class="certificate-name" id="certificateNamePreview">{{ completion.participant_name or 'INVESTIGATOR NAME' }}</p>
+    <p class="certificate-statement">This certificate recognizes the successful completion of <strong>The Seventh Paradox</strong>, demonstrating logical reasoning, digital investigation, cybersecurity awareness and advanced puzzle-solving skills.</p>
+    <div class="certificate-meta">
+      <span>CHALLENGE: THE SEVENTH PARADOX</span>
+      <span>CATEGORY: Cybersecurity — Capture the Flag</span>
+      <span>COMPLETION: {{ completion.completed_at[:10] }}</span>
+      <span id="certificateIdPreview">CERTIFICATE ID: PENDING</span>
+      <span>1,000 ACHIEVEMENT COINS</span>
+    </div>
+  </div>
+  <div class="hero-actions" id="certificateActions" hidden>
+    <button class="button primary" id="downloadCertificate" type="button">Download PNG</button>
+    <button class="button ghost" id="printCertificate" type="button">Print / PDF</button>
+  </div>
+  <p class="certificate-note">This certificate recognizes challenge completion and is not an accredited professional cybersecurity qualification.</p>
+</section>
+{% endblock %}

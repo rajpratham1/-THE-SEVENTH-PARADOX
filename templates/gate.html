@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ gate[1] }}{% endblock %}
+{% block content %}
+<header class="page-header gate-header"><p class="eyebrow">GATE {{ "%02d"|format(gate_index) }} // {{ gate[4] }}</p><h1>{{ gate[1] }}</h1></header>
+<section class="gate-layout">
+  <article class="puzzle-panel">
+    <div class="terminal-label">RECOVERED EVIDENCE</div>
+    {% if gate[2] == "caesar" %}
+      <p>Shifted record: <code>JEBQF%POMZ%OFWFS%OPFO</code></p><p class="hint">The inscription uses an alphabet shift. Reversal and displacement are both transformations.</p>
+    {% elif gate[2] == "identity" %}
+      <p>Role ledger: <code>ELIAS / ARCHIVIST / SEVENTH</code></p><p>Last record attribution: <code>VANE</code></p><p class="hint">Identity is not the authorization key.</p>
+    {% elif gate[2] == "terminal" %}
+      <p>Terminal fragment: <code>{{ cycle.evidence.terminal_fragment }}</code></p><p>Decoded fragment is <code>VANE-{{ cycle.evidence.glyph[:3] }}</code>. It identifies an evidence relationship.</p>
+    {% elif gate[2] == "archive" %}
+      <p>Department witness: <strong>{{ cycle.evidence.witness }}</strong></p><p>Six records say North, four say West, two say silence, one says mirror.</p><p class="hint">A majority is not evidence of origin.</p>
+    {% elif gate[2] == "mirror" %}
+      <p>Mirror inscription: <code>ENAV SAILE</code></p><p>It reflects the identity backwards. Reversing alone is insufficient.</p>
+    {% elif gate[2] == "witness" %}
+      <p>Two statements claim the same seal: <q>Vane approved it</q> and <q>Vane denied it</q>. One has a timestamp; both have signatures.</p>
+    {% elif gate[2] == "seal" %}
+      <p>Seven concentric rings surround no opening mechanism.</p><p>Roman numeral: <code>VII</code>. The seventh position is context, not a requested door.</p>
+    {% elif gate[2] == "ledger" %}
+      <p>Ledger order: <code>{{ cycle.evidence.sequence }}</code></p><p>Position seven is marked, while totals thirteen. The context is relational.</p>
+    {% elif gate[2] == "timestamp" %}
+      <p>Three clocks: <code>2097-07-13 03:07</code>, <code>2097-07-13 03:14</code>, <code>2097-07-13 03:21</code></p><p>A seven-minute interval persists.</p>
+    {% elif gate[2] == "signature" %}
+      <p>Signature hash matches Elias Vane. It authenticates a document stating: “Do not open the door.”</p>
+    {% elif gate[2] == "echo" %}
+      <p><code>THE DOOR REMAINS</code><br><code>THE DOOR REMAINS</code><br><code>THE SEVENTH REMAINS</code></p>
+    {% elif gate[2] == "transmission" %}
+      <p>Reversed transmission: <code>7902 / ENAV / NEVES</code></p><p>Reverse each unit: 2097 / VANE / SEVEN.</p>
+    {% else %}
+      <p>Observer's note: a perfect answer should explain each contradiction; a copied answer explains none.</p>
+    {% endif %}
+    <div class="decoy"><span>DECOY FORMAT</span><code>BILLORAX{gate-specific-placeholder}</code></div>
+  </article>
+  <aside class="cycle-panel">
+    <p class="eyebrow">ACTIVE CYCLE</p><strong data-cycle-id>{{ cycle.cycle_id }}</strong>
+    <div class="countdown" data-countdown data-remaining="{{ cycle.remaining }}">420</div>
+    <p>Evidence refreshes every 420 seconds.</p>
+  </aside>
+</section>
+<nav class="gate-nav">
+{% if gate_index > 1 %}<a href="{{ url_for('gate', slug=gates[gate_index-2][0]) }}">← Previous</a>{% endif %}
+<a href="{{ url_for('archive') }}">Archive index</a>
+{% if gate_index < 13 %}<a href="{{ url_for('gate', slug=gates[gate_index][0]) }}">Next →</a>{% endif %}
+</nav>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Organizer Dashboard{% endblock %}
+{% block content %}
+<header class="page-header"><p class="eyebrow">RESTRICTED // ORGANIZER</p><h1>Challenge dashboard</h1></header>
+{% if not authenticated %}
+<section class="organizer-login">
+  {% if login_error %}<p class="error">{{ login_error }}</p>{% endif %}
+  <form method="post">
+    <label for="organizerPassword">Organizer password</label>
+    <input id="organizerPassword" name="password" type="password" autocomplete="current-password" required>
+    <button class="button primary" type="submit">Authenticate</button>
+  </form>
+</section>
+{% else %}
+<section class="dashboard">
+  <div class="stats-grid">
+    {% for label,value in [('Puzzle sessions',stats.sessions),('Flag submissions',stats.submissions),('Successful completions',stats.completions),('Invalid submissions',stats.invalid),('Certificates issued',stats.certificates),('Pending reward claims',stats.pending_claims),('Approved reward claims',stats.approved_claims),('Challenge availability','Enabled' if challenge_enabled else 'Disabled')] %}
+    <article><span>{{ label }}</span><strong>{{ value }}</strong></article>
+    {% endfor %}
+  </div>
+  <h2>Completion references</h2>
+  <div class="completion-table">
+    {% for row in completions %}
+    <div><strong>{{ row.completion_reference }}</strong><span>{{ row.participant_name or 'Not named' }}</span><span>{{ row.completed_at[:10] }}</span><span>{{ row.certificate_id or 'Certificate pending' }}</span></div>
+    {% else %}
+    <p>No completions recorded.</p>
+    {% endfor %}
+  </div>
+  <a class="button ghost" href="{{ url_for('organizer_logout') }}">Log out</a>
+</section>
+{% endif %}
+{% endblock %}

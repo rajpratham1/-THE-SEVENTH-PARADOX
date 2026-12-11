@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Archive Search{% endblock %}
+{% block content %}
+<header class="page-header"><p class="eyebrow">FICTIONAL DOCUMENT INDEX</p><h1>Search the archive</h1></header>
+<section class="search-layout">
+  <form class="search-box" id="searchForm"><input id="searchInput" placeholder="Search witnesses, dates, doors..." aria-label="Archive search"><button class="button primary" type="submit">Scan</button></form>
+  <div class="scan-status" id="scanStatus">INDEX READY</div>
+  <div class="search-results" id="searchResults"></div>
+</section>
+{% endblock %}

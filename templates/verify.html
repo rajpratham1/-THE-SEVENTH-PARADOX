@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Verify Flag{% endblock %}
+{% block content %}
+<header class="page-header"><p class="eyebrow">AUTHORIZATION GATE</p><h1>Verify the final flag</h1></header>
+<section class="verify-layout">
+  <form id="verifyForm" class="verify-form">
+    <label for="flagInput">Final flag</label>
+    <div class="flag-row"><input id="flagInput" placeholder="BILLORAX{...}" autocomplete="off" spellcheck="false"><button class="button primary" type="submit">Verify Flag</button></div>
+    <p id="verifyMessage" aria-live="polite"></p>
+  </form>
+  <aside class="attempt-panel">
+    <span>ACTIVE CYCLE</span><strong data-cycle-id>{{ cycle.cycle_id }}</strong>
+    <div data-countdown data-remaining="{{ cycle.remaining }}" class="countdown"></div>
+    <span>ATTEMPTS THIS SESSION</span><strong id="attemptCount">0</strong>
+  </aside>
+</section>
+{% endblock %}

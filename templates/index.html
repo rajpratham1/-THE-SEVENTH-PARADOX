@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-orbit"><span>VII</span></div>
+  <div class="hero-copy">
+    <p class="eyebrow">AETHER-7 // PERMANENT LOCKDOWN</p>
+    <h1>THE SEVENTH<br><em>PARADOX</em></h1>
+    <p class="tagline">Every door leads somewhere. Only one leads to the truth.</p>
+    <div class="hero-actions">
+      <a class="button primary" href="{{ url_for('story') }}">Begin Investigation</a>
+      <a class="button ghost" href="{{ url_for('search_page') }}">Search Flag</a>
+    </div>
+  </div>
+</section>
+
+<section class="section briefing">
+  <p class="eyebrow">CLASSIFIED // INVESTIGATION BRIEFING</p>
+  <div class="brief-grid">
+    <article><span>13</span><h2>Archive gates</h2><p>Twelve records claim the truth. One relationship reveals it.</p></article>
+    <article><span>420</span><h2>Second cycle</h2><p>The archive rotates every seven minutes. Refreshing does not reset the clock.</p></article>
+    <article><span>01</span><h2>Genuine key</h2><p>Decoys are evidence. Only server-verified completion resolves the paradox.</p></article>
+  </div>
+</section>
+
+<section class="section">
+  <p class="eyebrow">THE INVESTIGATION</p>
+  <h2 class="section-title">The truth survived. The context did not.</h2>
+  <div class="story-card">
+    <p>In 2097, AETHER-7 sealed an experimental archive called the Paradox Engine. Elias Vane, the seventh archivist, vanished before the system entered permanent lockdown. His final statement remains: <strong>“The greatest mistake was believing that a door must be opened simply because it exists.”</strong></p>
+  </div>
+</section>
+
+<section class="section">
+  <p class="eyebrow">ARCHIVE GATES</p>
+  <div class="gate-preview" id="gatePreview">
+    {% for slug,name,kind,evidence,location in gates if false %}{% endfor %}
+    {% set gate_names = ["The Broken Cipher","The Forgotten Identity","The Silent Terminal","The Phantom Archive","The Mirror Protocol","The False Witness","The Seventh Seal","The Black Ledger","The Missing Timestamp","The Hollow Signature","The Echo Chamber","The Last Transmission","The Observer's Error"] %}
+    {% for name in gate_names %}
+    <a class="gate-card" href="{{ url_for('gate', slug=['the-broken-cipher','the-forgotten-identity','the-silent-terminal','the-phantom-archive','the-mirror-protocol','the-false-witness','the-seventh-seal','the-black-ledger','the-missing-timestamp','the-hollow-signature','the-echo-chamber','the-last-transmission','the-observers-error'][loop.index0]) }}">
+      <span>{{ "%02d"|format(loop.index) }}</span><h3>{{ name }}</h3><i>OPEN RECORD</i>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section recovered">
+  <p class="eyebrow">RECOVERED DOCUMENTS</p>
+  <div class="document-grid">
+    <article><b>01 // JOURNAL</b><p>A damaged page repeats “seven” beside Elias Vane’s name.</p></article>
+    <article><b>02 // TERMINAL</b><p>The abandoned console can interpret identity fragments.</p></article>
+    <article><b>03 // AGREEMENT</b><p>The Terms and Conditions contain a forgotten clause.</p></article>
+  </div>
+</section>
+
+<section class="section rules">
+  <p class="eyebrow">CHALLENGE RULES</p>
+  <div class="rule-grid">
+    <p>Reason from the archive; do not attack external systems.</p>
+    <p>Some evidence is intentionally misleading.</p>
+    <p>Flags shaped like <code>BILLORAX{...}</code> may be decoys.</p>
+    <p>The genuine result is generated and checked by the server.</p>
+  </div>
+</section>
+
+<section class="section reward">
+  <p class="eyebrow">REWARD INFORMATION</p>
+  <h2>₹25 eligible reward</h2>
+  <p>Verified completion earns 1,000 fictional coins and a downloadable certificate. Payment eligibility is subject to organizer verification. Coins have no monetary value.</p>
+</section>
+{% endblock %}

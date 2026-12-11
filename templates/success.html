@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Paradox Resolved{% endblock %}
+{% block content %}
+<section class="victory">
+  <canvas id="victoryParticles" aria-hidden="true"></canvas>
+  <div class="victory-seal"><span>VII</span></div>
+  <p class="eyebrow">AUTHORIZATION VERIFIED</p>
+  <h1>PARADOX RESOLVED</h1>
+  <p class="victory-quote">“You found the truth where others found only answers.”</p>
+  <div class="achievement-panel">
+    <div><span>STATUS</span><strong>VERIFIED</strong></div>
+    <div><span>COINS</span><strong>1,000</strong></div>
+    <div><span>REWARD</span><strong>₹25 eligible</strong></div>
+    <div><span>COMPLETED</span><strong>{{ completion.completed_at[:19] }}</strong></div>
+    <div><span>REFERENCE</span><strong data-completion-reference>{{ completion.completion_reference }}</strong></div>
+    <div><span>CERTIFICATE</span><strong data-certificate-id>{{ completion.certificate_id or 'Generate certificate first' }}</strong></div>
+  </div>
+  <div class="hero-actions">
+    <a class="button primary" href="{{ url_for('certificate') }}">Generate Certificate</a>
+    <button class="button ghost" id="claimReward" type="button">Claim Reward</button>
+  </div>
+</section>
+{% endblock %}
