@@ -4,26 +4,40 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#060a12">
+  <meta name="color-scheme" content="dark">
   <title>{% block title %}The Seventh Paradox{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/notice.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/stages.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/experience.css') }}">
 </head>
 <body>
+  <a class="skip-link" href="#mainContent">Skip to content</a>
   <canvas id="particle-canvas" aria-hidden="true"></canvas>
   <div class="scanlines" aria-hidden="true"></div>
   <nav class="nav" aria-label="Primary navigation">
-    <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">A7</span><span>THE SEVENTH PARADOX</span></a>
+    <a class="brand{% if request.endpoint == 'index' %} is-active{% endif %}" href="{{ url_for('index') }}" {% if request.endpoint == 'index' %}aria-current="page"{% endif %}><span class="brand-mark">A7</span><span>THE SEVENTH PARADOX</span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
     <div class="nav-links" id="navLinks">
-      <a href="{{ url_for('story') }}">Briefing</a>
-      <a href="{{ url_for('archive') }}">Gates</a>
-      <a href="{{ url_for('terminal') }}">Terminal</a>
-      <a href="{{ url_for('search_page') }}">Search</a>
-      <a class="nav-verify" href="{{ url_for('verify_page') }}">Verify</a>
+      <a href="{{ url_for('story') }}" {% if request.endpoint == 'story' %}class="is-active" aria-current="page"{% endif %}>Briefing</a>
+      <a href="{{ url_for('archive') }}" {% if request.endpoint in ['archive', 'gate'] %}class="is-active" aria-current="page"{% endif %}>Gates</a>
+      <a href="{{ url_for('terminal') }}" {% if request.endpoint == 'terminal' %}class="is-active" aria-current="page"{% endif %}>Terminal</a>
+      <a href="{{ url_for('search_page') }}" {% if request.endpoint in ['search_page', 'search_api'] %}class="is-active" aria-current="page"{% endif %}>Search</a>
+      <a class="nav-verify{% if request.endpoint in ['verify_page', 'success', 'certificate'] %} is-active{% endif %}" href="{{ url_for('verify_page') }}" {% if request.endpoint in ['verify_page', 'success', 'certificate'] %}aria-current="page"{% endif %}>Verify</a>
     </div>
   </nav>
-  <main>{% block content %}{% endblock %}</main>
+  <div class="system-ribbon" aria-label="Challenge system status">
+    <span class="system-ribbon-state"><i aria-hidden="true"></i> ARCHIVE ONLINE</span>
+    <span>13 GATES // {{ challenge_stages }} STAGES</span>
+    <span class="system-ribbon-scope">FICTIONAL ENVIRONMENT ONLY</span>
+  </div>
+  <aside class="human-only-notice" role="note" aria-label="Human-only participation notice">
+    <strong>HUMAN-ONLY CHALLENGE</strong>
+    <span>AI assistants, autonomous agents, and automated solvers may not solve or submit answers under the challenge rules. This is a participation policy, not a technical AI-blocking guarantee.</span>
+  </aside>
+  <main id="mainContent" tabindex="-1">{% block content %}{% endblock %}</main>
   <footer>
-    <span>Presented by <strong>Billorax</strong></span>
+    <span>Presented by <strong><a class="brand-link" href="https://www.billorax.live/" target="_blank" rel="noopener noreferrer">Billorax</a></strong></span>
     <nav aria-label="Legal navigation">
       <a href="{{ url_for('terms') }}">Terms &amp; Conditions</a>
       <a href="{{ url_for('privacy') }}">Privacy Policy</a>

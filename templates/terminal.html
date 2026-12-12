@@ -3,12 +3,12 @@
 {% block content %}
 <header class="page-header"><p class="eyebrow">AETHER-7 // TERMINAL 7</p><h1>Abandoned terminal</h1></header>
 <section class="terminal-shell">
-  <div class="terminal-bar"><span>A7://PARADOX/LOCAL</span><i></i><i></i><i></i></div>
-  <pre id="terminalOutput">PARADOX ENGINE TERMINAL
+  <div class="terminal-bar"><span>A7://PARADOX/LOCAL</span><span class="terminal-bar-state"><i></i> SECURE SESSION</span><i></i><i></i><i></i></div>
+  <pre id="terminalOutput" role="log" aria-live="polite" aria-label="Terminal output">PARADOX ENGINE TERMINAL
 STATUS: LOCKDOWN
 TYPE 'help' FOR AVAILABLE COMMANDS
 </pre>
-  <form id="terminalForm"><label for="terminalInput">&gt;</label><input id="terminalInput" autocomplete="off" spellcheck="false"></form>
+  <form id="terminalForm"><label for="terminalInput">&gt;</label><input id="terminalInput" autocomplete="off" spellcheck="false" aria-label="Terminal command"><button class="terminal-submit" type="submit">TRANSMIT</button></form>
   <aside class="terminal-cycle">Cycle <strong data-cycle-id>{{ cycle.cycle_id }}</strong> // <span data-countdown data-remaining="{{ cycle.remaining }}"></span></aside>
 </section>
 {% endblock %}

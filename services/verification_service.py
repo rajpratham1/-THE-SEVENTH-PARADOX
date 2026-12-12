@@ -22,6 +22,12 @@ class VerificationService:
             "BILLORAX{ECHO_CHAMBER}",
             "BILLORAX{LAST_TRANSMISSION}",
             "BILLORAX{OBSERVER_ERROR}",
+            "BILLORAX{NORTH_AUTHORIZATION}",
+            "BILLORAX{MIRROR_ROUTE}",
+            "BILLORAX{SIGNED_AUTHORIZATION}",
+            "BILLORAX{SEVENTH_DOOR}",
+            "BILLORAX{TERMINAL_FRAGMENT}",
+            "BILLORAX{CYCLE_WITNESS}",
         }
 
     def verify(self, session_id, submitted, now=None):

@@ -1,13 +1,13 @@
 {% extends "base.html" %}
 {% block title %}Certificate Verification{% endblock %}
 {% block content %}
-<header class="page-header"><p class="eyebrow">BILLORAX // CERTIFICATE REGISTRY</p><h1>Certificate verification</h1></header>
+<header class="page-header"><p class="eyebrow"><a class="brand-link" href="https://www.billorax.live/" target="_blank" rel="noopener noreferrer">Billorax</a> // CERTIFICATE REGISTRY</p><h1>Certificate verification</h1></header>
 <section class="cert-verification">
   <form id="certificateVerifyForm" class="search-box"><input id="certificateVerifyInput" placeholder="A7-CERT-..." value="{{ completion.certificate_id if completion else '' }}"><button class="button primary" type="submit">Verify</button></form>
   <div id="certificateVerifyResult" class="verify-result {{ 'valid' if completion else '' }}">
     {% if completion %}
       <span>VALID CERTIFICATE</span><strong>{{ completion.participant_name }}</strong>
-      <p>{{ completion.completion_reference }} // {{ completion.completed_at[:10] }}</p>
+      <p>{{ completion.completion_reference }} // Verified {{ completion.completed_at[:19].replace('T', ' ') }} UTC</p>
     {% else %}
       <span>ENTER A CERTIFICATE ID TO CHECK THE REGISTRY</span>
     {% endif %}

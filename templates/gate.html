@@ -1,48 +1,55 @@
 {% extends "base.html" %}
 {% block title %}{{ gate[1] }}{% endblock %}
 {% block content %}
-<header class="page-header gate-header"><p class="eyebrow">GATE {{ "%02d"|format(gate_index) }} // {{ gate[4] }}</p><h1>{{ gate[1] }}</h1></header>
+<header class="page-header gate-header">
+  <p class="eyebrow">GATE {{ "%02d"|format(gate_index) }} // {{ gate[4] }}</p>
+  <h1>{{ gate[1] }}</h1>
+  <div class="gate-progress" role="progressbar" aria-label="Archive gate position" aria-valuemin="1" aria-valuemax="13" aria-valuenow="{{ gate_index }}">
+    <span style="--gate-progress: {{ (gate_index / 13 * 100)|round(1) }}%"></span>
+  </div>
+  <p class="gate-progress-label">RECORD {{ "%02d"|format(gate_index) }} <span>OF 13</span></p>
+</header>
 <section class="gate-layout">
   <article class="puzzle-panel">
-    <div class="terminal-label">RECOVERED EVIDENCE</div>
+    <div class="evidence-stamp"><span class="terminal-label">RECOVERED EVIDENCE</span><span>FILE A7-{{ "%03d"|format(gate_index) }}</span></div>
     {% if gate[2] == "caesar" %}
-      <p>Shifted record: <code>JEBQF%POMZ%OFWFS%OPFO</code></p><p class="hint">The inscription uses an alphabet shift. Reversal and displacement are both transformations.</p>
+      <p>Shifted record: <code>JEBQF%POMZ%OFWFS%OPFO</code></p><p class="hint">A 256-bit one-way fingerprint cannot be reversed. The archive keeps only a prefix, not the whole digest.</p>
     {% elif gate[2] == "identity" %}
-      <p>Role ledger: <code>ELIAS / ARCHIVIST / SEVENTH</code></p><p>Last record attribution: <code>VANE</code></p><p class="hint">Identity is not the authorization key.</p>
+      <p>Role ledger: <code>E. / ARCHIVIST / VII</code></p><p>Last record attribution: <code>[SURNAME FIELD DAMAGED]</code></p><p class="hint">The terminal has a mirror-wrapped identity field.</p>
     {% elif gate[2] == "terminal" %}
-      <p>Terminal fragment: <code>{{ cycle.evidence.terminal_fragment }}</code></p><p>Decoded fragment is <code>VANE-{{ cycle.evidence.glyph[:3] }}</code>. It identifies an evidence relationship.</p>
+      <p>Cycle witness fragment: <code>{{ cycle.evidence.terminal_fragment }}</code></p><p class="hint">Base64 is a wrapper, not encryption. A fragment identifies its cycle only after decoding.</p>
     {% elif gate[2] == "archive" %}
-      <p>Department witness: <strong>{{ cycle.evidence.witness }}</strong></p><p>Six records say North, four say West, two say silence, one says mirror.</p><p class="hint">A majority is not evidence of origin.</p>
+      <p>Department witness: <strong>{{ cycle.evidence.witness }}</strong></p><p>Six records say North, four say West, two say silence, one says mirror. All six North copies cite source <code>N-01</code>.</p><p class="hint">Count independent origins, not duplicated rows. A valid checksum can authenticate a copy.</p>
     {% elif gate[2] == "mirror" %}
-      <p>Mirror inscription: <code>ENAV SAILE</code></p><p>It reflects the identity backwards. Reversing alone is insufficient.</p>
+      <p>Mirror inscription: <code>ENAV SAILE</code></p><p class="hint">Read each identity field from the opposite edge.</p>
     {% elif gate[2] == "witness" %}
-      <p>Two statements claim the same seal: <q>Vane approved it</q> and <q>Vane denied it</q>. One has a timestamp; both have signatures.</p>
+      <p>Two statements claim the same seal: <q>the archivist approved it</q> and <q>the archivist denied it</q>. Both have valid signatures; one is scoped to <code>TEST HARNESS</code>.</p><p class="hint">A signature proves who signed a record, not that the record grants production authority. The witness belongs after the glyph.</p>
     {% elif gate[2] == "seal" %}
-      <p>Seven concentric rings surround no opening mechanism.</p><p>Roman numeral: <code>VII</code>. The seventh position is context, not a requested door.</p>
+      <p>Seven concentric rings surround no opening mechanism.</p><p>Roman numeral: <code>VII</code>. The archivist's number belongs in words, not Roman numerals.</p>
     {% elif gate[2] == "ledger" %}
-      <p>Ledger order: <code>{{ cycle.evidence.sequence }}</code></p><p>Position seven is marked, while totals thirteen. The context is relational.</p>
+      <p>Ledger order: <code>{{ cycle.evidence.sequence }}</code></p><p>Record fields: phrase, cycle, glyph, witness, ledger. The pipe mark in the damaged form separates fields.</p>
     {% elif gate[2] == "timestamp" %}
-      <p>Three clocks: <code>2097-07-13 03:07</code>, <code>2097-07-13 03:14</code>, <code>2097-07-13 03:21</code></p><p>A seven-minute interval persists.</p>
+      <p>Three clocks: <code>03:07</code>, <code>03:14</code>, <code>03:21</code></p><p>The 03:21 addendum carries the previous cycle identifier; the timestamp is newer, the evidence is expired.</p>
     {% elif gate[2] == "signature" %}
-      <p>Signature hash matches Elias Vane. It authenticates a document stating: “Do not open the door.”</p>
+      <p>The hollow signature authenticates the document, not its claim or scope. The audit uses SHA-256 and retains the first twenty hexadecimal characters in uppercase.</p>
     {% elif gate[2] == "echo" %}
       <p><code>THE DOOR REMAINS</code><br><code>THE DOOR REMAINS</code><br><code>THE SEVENTH REMAINS</code></p>
     {% elif gate[2] == "transmission" %}
-      <p>Reversed transmission: <code>7902 / ENAV / NEVES</code></p><p>Reverse each unit: 2097 / VANE / SEVEN.</p>
+      <p>Transmission status: <code>IDENTITY / RANK / YEAR</code></p><p>Do not trust the transmission for values; compare the independent channels.</p>
     {% else %}
-      <p>Observer's note: a perfect answer should explain each contradiction; a copied answer explains none.</p>
+      <p>Observer's note: the final wrapper is <code>BILLORAX{...}</code>. A perfect answer explains each contradiction; a copied answer explains none.</p>
     {% endif %}
     <div class="decoy"><span>DECOY FORMAT</span><code>BILLORAX{gate-specific-placeholder}</code></div>
   </article>
   <aside class="cycle-panel">
     <p class="eyebrow">ACTIVE CYCLE</p><strong data-cycle-id>{{ cycle.cycle_id }}</strong>
-    <div class="countdown" data-countdown data-remaining="{{ cycle.remaining }}">420</div>
+    <div class="countdown cycle-dial" data-countdown data-remaining="{{ cycle.remaining }}" aria-label="Seconds remaining in the active evidence cycle">420</div>
     <p>Evidence refreshes every 420 seconds.</p>
   </aside>
 </section>
-<nav class="gate-nav">
-{% if gate_index > 1 %}<a href="{{ url_for('gate', slug=gates[gate_index-2][0]) }}">← Previous</a>{% endif %}
-<a href="{{ url_for('archive') }}">Archive index</a>
-{% if gate_index < 13 %}<a href="{{ url_for('gate', slug=gates[gate_index][0]) }}">Next →</a>{% endif %}
+<nav class="gate-nav" aria-label="Gate navigation">
+{% if gate_index > 1 %}<a class="button ghost" href="{{ url_for('gate', slug=gates[gate_index-2][0]) }}">← Previous record</a>{% else %}<span></span>{% endif %}
+<a class="button ghost" href="{{ url_for('archive') }}">All gates</a>
+{% if gate_index < 13 %}<a class="button primary" href="{{ url_for('gate', slug=gates[gate_index][0]) }}">Next record →</a>{% endif %}
 </nav>
 {% endblock %}

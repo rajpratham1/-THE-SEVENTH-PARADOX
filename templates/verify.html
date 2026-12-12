@@ -1,11 +1,42 @@
 {% extends "base.html" %}
 {% block title %}Verify Flag{% endblock %}
 {% block content %}
-<header class="page-header"><p class="eyebrow">AUTHORIZATION GATE</p><h1>Verify the final flag</h1></header>
+{% set facilitator_approved = review and review.status == "approved" %}
+{% set show_flag_form = not human_checkpoint_enabled or facilitator_approved %}
+<header class="page-header">
+  <p class="eyebrow">STAGE {{ 4 if human_checkpoint_enabled else 3 }} // AUTHORIZATION GATE</p>
+  <h1>Verify the final flag</h1>
+</header>
+{% if human_checkpoint_enabled and not facilitator_approved %}
+<section class="facilitator-checkpoint">
+  <p class="verify-form-kicker">STAGE 03 // LIVE HUMAN REVIEW</p>
+  <h2>Meet the archive facilitator</h2>
+  <p>At the supervised event, explain how you checked the evidence sources, cycle, and authority. The facilitator will use your session code to approve the final stage.</p>
+  {% if review %}
+    <div class="review-code-card">
+      <span>YOUR SESSION REVIEW CODE</span>
+      <strong>{{ review.review_code }}</strong>
+      <small>Show this code to the facilitator in person. Do not post it publicly.</small>
+    </div>
+    <p id="reviewStatus" aria-live="polite">Review status: {{ review.status|upper }}</p>
+    <button class="button ghost" id="checkReviewStatus" type="button">Check approval</button>
+  {% elif stages_unlocked %}
+    <p>Request a code when you are ready to speak with the facilitator.</p>
+    <button class="button primary" id="requestReview" type="button">Request facilitator review code</button>
+    <p id="reviewStatus" aria-live="polite"></p>
+  {% else %}
+    <p>Complete the authorization and evidence-clearance stages before requesting a review code.</p>
+  {% endif %}
+</section>
+{% endif %}
+{% if show_flag_form %}
 <section class="verify-layout">
   <form id="verifyForm" class="verify-form">
+    <p class="verify-form-kicker">FINAL AUTHORIZATION // STAGE {{ "%02d"|format(4 if human_checkpoint_enabled else 3) }}</p>
+    <h2>Submit the cycle-bound flag</h2>
+    <p class="verify-form-copy">The archive checks your answer against this session and its active evidence cycle.</p>
     <label for="flagInput">Final flag</label>
-    <div class="flag-row"><input id="flagInput" placeholder="BILLORAX{...}" autocomplete="off" spellcheck="false"><button class="button primary" type="submit">Verify Flag</button></div>
+    <div class="flag-row"><input id="flagInput" placeholder="BILLORAX{...}" autocomplete="off" spellcheck="false" required><button class="button primary" type="submit">Verify Flag</button></div>
     <p id="verifyMessage" aria-live="polite"></p>
   </form>
   <aside class="attempt-panel">
@@ -14,4 +45,5 @@
     <span>ATTEMPTS THIS SESSION</span><strong id="attemptCount">0</strong>
   </aside>
 </section>
+{% endif %}
 {% endblock %}

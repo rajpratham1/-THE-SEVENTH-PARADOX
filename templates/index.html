@@ -8,7 +8,12 @@
     <p class="tagline">Every door leads somewhere. Only one leads to the truth.</p>
     <div class="hero-actions">
       <a class="button primary" href="{{ url_for('story') }}">Begin Investigation</a>
-      <a class="button ghost" href="{{ url_for('search_page') }}">Search Flag</a>
+      <a class="button ghost" href="{{ url_for('search_page') }}">Search Archive</a>
+    </div>
+    <div class="hero-meta" aria-label="Challenge overview">
+      <span><b>13</b> archive gates</span>
+      <span><b>{{ "%02d"|format(challenge_stages) }}</b> challenge stages</span>
+      <span><b>07:00</b> evidence cycle</span>
     </div>
   </div>
 </section>
@@ -26,7 +31,7 @@
   <p class="eyebrow">THE INVESTIGATION</p>
   <h2 class="section-title">The truth survived. The context did not.</h2>
   <div class="story-card">
-    <p>In 2097, AETHER-7 sealed an experimental archive called the Paradox Engine. Elias Vane, the seventh archivist, vanished before the system entered permanent lockdown. His final statement remains: <strong>“The greatest mistake was believing that a door must be opened simply because it exists.”</strong></p>
+    <p>AETHER-7 sealed an experimental archive called the Paradox Engine. Its seventh archivist vanished before the system entered permanent lockdown. His final statement remains: <strong>“The greatest mistake was believing that a door must be opened simply because it exists.”</strong></p>
   </div>
 </section>
 
@@ -46,10 +51,12 @@
 <section class="section recovered">
   <p class="eyebrow">RECOVERED DOCUMENTS</p>
   <div class="document-grid">
-    <article><b>01 // JOURNAL</b><p>A damaged page repeats “seven” beside Elias Vane’s name.</p></article>
-    <article><b>02 // TERMINAL</b><p>The abandoned console can interpret identity fragments.</p></article>
-    <article><b>03 // AGREEMENT</b><p>The Terms and Conditions contain a forgotten clause.</p></article>
+    <article><b>01 // JOURNAL</b><p>A damaged page records an archivist's rank, but refuses to write it as a numeral.</p></article>
+    <article><b>02 // TERMINAL</b><p>The abandoned console preserves one identity fragment inside a transport wrapper.</p></article>
+    <article><b>03 // OFFLINE LEDGER</b><p>Browser Developer Tools → Application → Cache Storage may remember what the index forgot.</p></article>
+    <article><b>04 // AGREEMENT</b><p>The Terms and Conditions contain a forgotten authorization clause.</p></article>
   </div>
+  <div class="story-card"><p><strong>Recovered filing rule:</strong> construct the authorization in the order identity → archivist's number in words → lockdown year. The terminal, local cache, and gates do not repeat the same evidence.</p></div>
 </section>
 
 <section class="section rules">
@@ -64,7 +71,7 @@
 
 <section class="section reward">
   <p class="eyebrow">REWARD INFORMATION</p>
-  <h2>₹25 eligible reward</h2>
+  <h2>₹100 eligible reward</h2>
   <p>Verified completion earns 1,000 fictional coins and a downloadable certificate. Payment eligibility is subject to organizer verification. Coins have no monetary value.</p>
 </section>
 {% endblock %}

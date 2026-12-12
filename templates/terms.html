@@ -1,16 +1,17 @@
 {% extends "base.html" %}
 {% block title %}Terms and Conditions{% endblock %}
 {% block content %}
-<header class="page-header"><p class="eyebrow">LEGAL // BILLORAX</p><h1>Terms and Conditions</h1></header>
+<header class="page-header"><p class="eyebrow">LEGAL // <a class="brand-link" href="https://www.billorax.live/" target="_blank" rel="noopener noreferrer">Billorax</a></p><h1>Terms and Conditions</h1></header>
 <article class="legal">
   <p><strong>Effective date:</strong> 11 December 2026</p>
   <h2>1. Challenge purpose</h2><p>The Seventh Paradox is a fictional puzzle experience. It contains no real-world targets and must not be used to access, test or interfere with systems outside this environment.</p>
   <h2>2. Participation</h2><p>Participants must be at least 13. Participants under 18 must obtain parent or guardian permission before claiming a reward. Organizers may refuse a claim when eligibility cannot be established.</p>
-  <h2>3. Fictional rewards</h2><p>Achievement coins have no monetary value. The stated ₹25 reward is conditional on successful verified completion and published organizer eligibility rules.</p>
+  <h2>3. Rewards</h2><p>Achievement coins have no monetary value. The stated ₹100 reward is conditional on successful verified completion and published organizer eligibility rules.</p>
   <h2>4. Certificates</h2><p>Certificates are participation achievements and are not accredited qualifications or professional certifications.</p>
-  <h2>5. Permitted use</h2><p>Do not automate attacks, bypass archive access controls or attempt to modify server state. Normal puzzle interaction and AI-assisted reasoning are permitted.</p>
-  <h2>6. Privacy</h2><p>Only necessary session identifiers, submitted values, completion records and certificate information are collected.</p>
-  <h2>7. Contact</h2><p>Questions or reward claims: <a href="mailto:info@billorax.live">info@billorax.live</a>.</p>
+  <h2>5. Human-only participation</h2><p>This event is intended for human participants. AI assistants, autonomous agents, automated solvers, and AI-generated answers may not be used to investigate, derive, or submit the final flag. Organizers may review eligibility before awarding a certificate or reward. This is a participation rule; the website does not technically identify or block AI use.</p>
+  <h2>6. Permitted use</h2><p>Use only the fictional archive and its provided puzzle interfaces. Do not attack external systems, bypass access controls, or attempt to modify server state.</p>
+  <h2>7. Privacy</h2><p>Only necessary session identifiers, submitted values, completion records and certificate information are collected.</p>
+  <h2>8. Contact</h2><p>Questions or reward claims: <a href="mailto:info@billorax.live">info@billorax.live</a>.</p>
   <p class="legal-puzzle">Archive clause 7: optional authorization review — the surviving relationship is composed of the seventh archivist, his number and the lockdown year.</p>
   <button class="text-button" id="openArchivePuzzle" type="button">Open archive clause</button>
   <div class="archive-puzzle" id="archivePuzzle" hidden>
@@ -18,6 +19,18 @@
     <input id="termsPassword" autocomplete="off">
     <button class="button primary" id="termsSubmit" type="button">Authenticate</button>
     <p id="termsResult" aria-live="polite"></p>
+    <section id="evidencePuzzle" hidden>
+      <h2>Stage 2 // Evidence clearance</h2>
+      <p>Resolve the three disputed records using their source, cycle, and authority evidence.</p>
+      <label for="originCount">How many independent origins support the North authorization?</label>
+      <input id="originCount" inputmode="numeric" autocomplete="off">
+      <label for="mirrorStatus">What is the Mirror addendum's cycle status?</label>
+      <input id="mirrorStatus" autocomplete="off">
+      <label for="signatureScope">What scope does the verified signature actually have?</label>
+      <input id="signatureScope" autocomplete="off">
+      <button class="button primary" id="evidenceSubmit" type="button">Request clearance</button>
+      <p id="evidenceResult" aria-live="polite"></p>
+    </section>
   </div>
 </article>
 {% endblock %}

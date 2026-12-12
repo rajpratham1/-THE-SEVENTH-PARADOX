@@ -8,16 +8,17 @@
     <input id="certificateName" maxlength="80" value="{{ completion.participant_name or '' }}" required>
     <button class="button primary" type="submit">Create Certificate</button>
   </form>
-  <div class="certificate-paper" id="certificatePaper">
+  <div class="certificate-paper" id="certificatePaper" data-completed-at="{{ completion.completed_at }}" data-completion-reference="{{ completion.completion_reference }}">
     <div class="certificate-seal">A7</div>
-    <p>PRESENTED BY <strong>BILLORAX</strong></p>
+    <p>PRESENTED BY <strong><a class="brand-link" href="https://www.billorax.live/" target="_blank" rel="noopener noreferrer">BILLORAX</a></strong><br><a class="certificate-brand-url" href="https://www.billorax.live/" target="_blank" rel="noopener noreferrer">www.billorax.live</a></p>
     <h2>CERTIFICATE OF ACHIEVEMENT</h2>
     <p class="certificate-name" id="certificateNamePreview">{{ completion.participant_name or 'INVESTIGATOR NAME' }}</p>
     <p class="certificate-statement">This certificate recognizes the successful completion of <strong>The Seventh Paradox</strong>, demonstrating logical reasoning, digital investigation, cybersecurity awareness and advanced puzzle-solving skills.</p>
     <div class="certificate-meta">
       <span>CHALLENGE: THE SEVENTH PARADOX</span>
       <span>CATEGORY: Cybersecurity — Capture the Flag</span>
-      <span>COMPLETION: {{ completion.completed_at[:10] }}</span>
+      <span>VERIFIED AT (UTC): {{ completion.completed_at[:19].replace('T', ' ') }} UTC</span>
+      <span>COMPLETION REFERENCE: {{ completion.completion_reference }}</span>
       <span id="certificateIdPreview">CERTIFICATE ID: PENDING</span>
       <span>1,000 ACHIEVEMENT COINS</span>
     </div>
@@ -28,4 +29,19 @@
   </div>
   <p class="certificate-note">This certificate recognizes challenge completion and is not an accredited professional cybersecurity qualification.</p>
 </section>
+<style>
+@media print {
+  body { background: #080d12 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .nav, .system-ribbon, .human-only-notice, footer, .page-header, .certificate-form, #certificateActions, .certificate-note, .skip-link,
+  #particle-canvas, .scanlines { display: none !important; }
+  .certificate-builder { margin: 0; padding: 0; border: 0; background: transparent; }
+  .certificate-paper { width: 100%; max-height: none; margin: 0; }
+}
+.certificate-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+.certificate-form label { position: static; width: auto; grid-column: 1 / -1; }
+@media (max-width: 560px) {
+  .certificate-form { grid-template-columns: 1fr; }
+  .certificate-form label { grid-column: 1; }
+}
+</style>
 {% endblock %}

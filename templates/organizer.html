@@ -14,10 +14,58 @@
 {% else %}
 <section class="dashboard">
   <div class="stats-grid">
-    {% for label,value in [('Puzzle sessions',stats.sessions),('Flag submissions',stats.submissions),('Successful completions',stats.completions),('Invalid submissions',stats.invalid),('Certificates issued',stats.certificates),('Pending reward claims',stats.pending_claims),('Approved reward claims',stats.approved_claims),('Challenge availability','Enabled' if challenge_enabled else 'Disabled')] %}
+    {% for label,value in [('Unique visitors (approx.)',stats.visitors),('Page views',stats.page_views),('People who tried a flag',stats.flag_submitters),('Flag submissions',stats.submissions),('Successful completions',stats.completions),('Invalid submissions',stats.invalid),('Certificates issued',stats.certificates),('Pending reward claims',stats.pending_claims),('Approved reward claims',stats.approved_claims),('Challenge availability','Enabled' if challenge_enabled else 'Disabled')] %}
     <article><span>{{ label }}</span><strong>{{ value }}</strong></article>
     {% endfor %}
   </div>
+  <h2>Page activity</h2>
+  <p>Counts include successful page loads from non-organizer sessions. Visitor totals are approximate browser sessions, not verified people.</p>
+  <div class="completion-table">
+    {% for row in page_activity %}
+    <div><strong>{{ row.page }}</strong><span>{{ row.views }} page views</span><span>{{ row.visitors }} visitor sessions</span></div>
+    {% else %}
+    <p>No page activity recorded yet.</p>
+    {% endfor %}
+  </div>
+  <h2>Visitor activity</h2>
+  <p>Anonymous browser-session IDs; latest activity first. Showing up to 100 sessions. A flag attempt is counted when a submission reaches verification.</p>
+  <div class="completion-table">
+    {% for visitor in visitor_activity %}
+    <div>
+      <strong>Visitor {{ visitor.visitor_id }}</strong>
+      <span>First seen: {{ visitor.first_seen[:19].replace('T', ' ') }} UTC</span>
+      <span>Last seen: {{ visitor.last_seen[:19].replace('T', ' ') }} UTC</span>
+      <span>{{ visitor.page_views }} page views</span>
+      <span>{{ visitor.flag_attempts }} flag attempts ({{ visitor.rejected_attempts }} rejected)</span>
+      <span>{{ 'Completed' if visitor.completed else 'Not completed' }}</span>
+    </div>
+    {% else %}
+    <p>No visitor activity recorded yet.</p>
+    {% endfor %}
+  </div>
+  {% if human_checkpoint_enabled %}
+  <h2>In-person facilitator reviews</h2>
+  <p>Confirm the participant's evidence explanation in person before approving their session code.</p>
+  <div class="completion-table">
+    {% for review in facilitator_reviews %}
+    <div>
+      <strong>{{ review.review_code }}</strong>
+      <span>{{ review.status|upper }}</span>
+      <span>{{ review.requested_at[:19].replace('T', ' ') }}</span>
+      {% if review.status == 'pending' %}
+      <form method="post" action="{{ url_for('approve_facilitator_review', review_code=review.review_code) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button class="button primary" type="submit">Approve after in-person review</button>
+      </form>
+      {% else %}
+      <span>Approved {{ review.approved_at[:19].replace('T', ' ') if review.approved_at else '' }}</span>
+      {% endif %}
+    </div>
+    {% else %}
+    <p>No facilitator reviews requested.</p>
+    {% endfor %}
+  </div>
+  {% endif %}
   <h2>Completion references</h2>
   <div class="completion-table">
     {% for row in completions %}

@@ -1,16 +1,15 @@
 import base64
 import hashlib
 import hmac
-import secrets
 import time
 
 CYCLE_SECONDS = 420
-TERMS_PASSWORD = "VANE-SEVEN-2097"
 
 
 class PuzzleService:
-    def __init__(self, secret):
+    def __init__(self, secret, password=None):
         self.secret = secret.encode() if isinstance(secret, str) else secret
+        self.password = password
 
     def now(self):
         return int(time.time())
@@ -21,8 +20,6 @@ class PuzzleService:
         remaining = CYCLE_SECONDS - (now - start)
         cycle_id = hmac.new(self.secret, str(start).encode(), hashlib.sha256).hexdigest()[:16].upper()
         seed = hmac.new(self.secret, f"{cycle_id}:evidence".encode(), hashlib.sha256).digest()
-        rng = secrets.SystemRandom()
-        # Use the HMAC-derived seed as deterministic evidence while preserving server authority.
         glyph = "".join(chr(65 + (b % 26)) for b in seed[:7])
         witness = ["NORTH", "WEST", "SILENCE", "MIRROR"][int.from_bytes(seed[8:10], "big") % 4]
         sequence = "-".join(str((b % 9) + 1) for b in seed[10:17])
@@ -35,7 +32,7 @@ class PuzzleService:
                 "glyph": glyph,
                 "witness": witness,
                 "sequence": sequence,
-                "terminal_fragment": base64.b64encode(("VANE-" + glyph[:3]).encode()).decode(),
+                "terminal_fragment": base64.b64encode(glyph[:3].encode()).decode(),
                 "note": "The fragment is evidence, not an authorization key.",
             },
         }
@@ -44,7 +41,7 @@ class PuzzleService:
         cycle = self.cycle(now)
         evidence = cycle["evidence"]
         payload = "|".join([
-            TERMS_PASSWORD,
+            (self.password or "").strip().upper(),
             cycle["cycle_id"],
             evidence["glyph"],
             evidence["witness"],
@@ -54,4 +51,9 @@ class PuzzleService:
         return f"BILLORAX{{{value}}}", cycle
 
     def password_matches(self, submitted):
-        return hmac.compare_digest((submitted or "").strip().upper(), TERMS_PASSWORD)
+        if not self.password:
+            return False
+        return hmac.compare_digest(
+            (submitted or "").strip().upper(),
+            self.password.strip().upper(),
+        )

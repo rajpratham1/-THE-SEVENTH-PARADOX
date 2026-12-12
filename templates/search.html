@@ -3,8 +3,17 @@
 {% block content %}
 <header class="page-header"><p class="eyebrow">FICTIONAL DOCUMENT INDEX</p><h1>Search the archive</h1></header>
 <section class="search-layout">
-  <form class="search-box" id="searchForm"><input id="searchInput" placeholder="Search witnesses, dates, doors..." aria-label="Archive search"><button class="button primary" type="submit">Scan</button></form>
-  <div class="scan-status" id="scanStatus">INDEX READY</div>
-  <div class="search-results" id="searchResults"></div>
+  <div class="search-console">
+    <div class="search-console-head"><span>ARCHIVE QUERY TERMINAL</span><span>READ-ONLY // A7 INDEX</span></div>
+    <form class="search-box" id="searchForm">
+      <label class="sr-only" for="searchInput">Search archive records</label>
+      <span class="search-prefix" aria-hidden="true">&gt;</span>
+      <input id="searchInput" maxlength="100" placeholder="Search witnesses, dates, doors..." autocomplete="off" aria-label="Archive search">
+      <button class="button ghost search-clear" type="reset">Clear</button>
+      <button class="button primary" type="submit">Scan archive</button>
+    </form>
+  </div>
+  <div class="scan-status" id="scanStatus" role="status" aria-live="polite">INDEX READY // ENTER A SEARCH TERM OR SCAN ALL RECORDS</div>
+  <div class="search-results" id="searchResults" aria-live="polite"></div>
 </section>
 {% endblock %}

@@ -1,0 +1,13 @@
+README.md
+solution.md
+local_dashboard.py
+tests/
+docs/
+instance/
+.env*
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.sqlite*
+*.db
